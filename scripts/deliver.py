@@ -6,7 +6,7 @@ import argparse, re, sys
 from pathlib import Path
 import numpy as np
 from common import *
-ap = argparse.ArgumentParser(); ap.add_argument("--project", required=True); ap.add_argument("--title", required=True); ap.add_argument("--out", default="E:/fbi m"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--project", required=True); ap.add_argument("--title", required=True); ap.add_argument("--out", default=str(OUT)); a = ap.parse_args()
 P = Path(a.project); parts = [P / f"part_{x['part']:02d}" for x in load(P / "parts.json")]
 miss = [d.name for d in parts if not (d / f"{d.name}.mp4").exists()]
 if miss: sys.exit("Not rendered yet: " + ", ".join(miss))

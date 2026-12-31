@@ -5,7 +5,7 @@ description: Video Editor Skill Horror. Turns the user's own voiceover of one or
 
 # Video Editor Skill Horror
 
-Input: a **voiceover file**, nothing else. Output: `E:\fbi m\<title>\<title>.mp4` and `Description.txt`.
+Input: a **voiceover file**, nothing else. Output: `<title>\<title>.mp4` and `Description.txt` in `E:\fbi m`, or in `Videos\Horror` of the user's folder on a computer without an E: drive.
 
 Take the title from the user, or from the story if none is given. Start at once; don't ask for a plan to be approved. Talk to the user in the language they have asked for.
 
@@ -16,11 +16,13 @@ Take the title from the user, or from the story if none is given. Start at once;
 **Style yes, content no.** Editing method, pace and look come from `references/style.md`. Never use the reference channel's drawings, characters, stories, logo, name, clips or thumbnails.
 
 ## Setup
-Once per computer, with the user's OK: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1` (about 20 GB, continues after an interruption). It needs an NVIDIA card with 8 GB. Then:
+Once per computer, with the user's OK: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1` (about 25 GB, continues after an interruption; it also installs Python 3.12 and FFmpeg if they are missing). Before it, check that there is an NVIDIA card with 8 GB (`nvidia-smi`) and 40 GB of free space; without the card tell the user it can't work there. Run it in the background. Then:
 
 `PY = E:/horror-video/venv/Scripts/python.exe`    `DIR = E:/fbi-working-files/<short-title>`
 
-Run one Python or ffmpeg job at a time and keep all files on E: (this computer crashes otherwise). Every script keeps what is finished, so after a restart run the same command again. Run `art.py` and full renders in the background. Drawing needs 6 GB of free graphics memory: if `art.py` prints WAITING, tell the user which program holds it (often a game) and let it wait; never close the user's programs.
+Without an E: drive: `PY = <user folder>/horror-video/venv/Scripts/python.exe` and `DIR = <user folder>/horror-video/work/<short-title>`; the scripts find the rest by themselves.
+
+Run one Python or ffmpeg job at a time and keep all files out of AppData (it can crash Windows). Every script keeps what is finished, so after a restart run the same command again. Run `art.py` and full renders in the background. Drawing needs 6 GB of free graphics memory: if `art.py` prints WAITING, tell the user which program holds it (often a game) and let it wait; never close the user's programs.
 
 ## 1. Voice
 ```

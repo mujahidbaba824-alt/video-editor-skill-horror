@@ -4,9 +4,14 @@ $ErrorActionPreference = 'Stop'
 $H = if (Test-Path 'E:\') { 'E:\horror-video' } else { "$HOME\horror-video" }
 'models\klein\scheduler','models\klein\text_encoder','models\klein\tokenizer','models\klein\transformer','models\klein\vae','music','sfx','fonts','tmp' | ForEach-Object { New-Item -ItemType Directory -Force "$H\$_" | Out-Null }
 $env:TEMP = "$H\tmp"; $env:TMP = "$H\tmp"; $env:PIP_CACHE_DIR = "$H\tmp\pip"
-$ff = 'C:\Tools\ffmpeg\bin\ffmpeg.exe'; if (-not (Test-Path $ff) -and -not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { throw 'FFmpeg is missing: put it in C:\Tools\ffmpeg\bin' }
+$ff = 'C:\Tools\ffmpeg\bin\ffmpeg.exe'; if (-not (Test-Path $ff) -and -not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { winget install --id Gyan.FFmpeg -e --silent --accept-source-agreements --accept-package-agreements | Out-Null }
 $py = "$H\venv\Scripts\python.exe"
-if (-not (Test-Path $py)) { $base = if (Test-Path 'C:\Tools\Python312\python.exe') { 'C:\Tools\Python312\python.exe' } else { (Get-Command python).Source }; & $base -m venv "$H\venv" }
+if (-not (Test-Path $py)) { 
+  $own = 'C:\Tools\Python312\python.exe', "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe", "$env:ProgramFiles\Python312\python.exe"      # the 'python' in WindowsApps is only a link to the store
+  if (-not ($own | Where-Object { Test-Path $_ })) { winget install --id Python.Python.3.12 -e --silent --accept-source-agreements --accept-package-agreements | Out-Null }
+  $base = $own | Where-Object { Test-Path $_ } | Select-Object -First 1; if (-not $base) { throw 'Python 3.12 could not be installed. Install it from python.org and run this again.' }
+  & $base -m venv "$H\venv"
+}
 # libraries first, big models after: together they starve each other of bandwidth
 $sp = "$H\venv\Lib\site-packages"
 if (-not (Test-Path "$sp\torch")) { & $py -m pip install --no-input torch --index-url https://download.pytorch.org/whl/cu126 }

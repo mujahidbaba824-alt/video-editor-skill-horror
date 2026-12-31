@@ -4,6 +4,7 @@ from pathlib import Path
 
 HOME = Path("E:/horror-video") if Path("E:/").exists() else Path.home() / "horror-video"
 CACHE = HOME / "tmp"
+OUT = Path("E:/fbi m") if Path("E:/").exists() else Path.home() / "Videos" / "Horror"      # finished videos
 os.environ["TEMP"] = os.environ["TMP"] = str(CACHE)      # keep temporary files out of AppData
 os.environ.setdefault("HF_HOME", str(HOME / "models"))
 MUSIC = HOME / "music"

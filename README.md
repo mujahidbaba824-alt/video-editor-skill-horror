@@ -2,9 +2,16 @@
 
 Claude Code skill: turns a horror voiceover into a finished 2D cartoon video, in the language of the voice.
 
-## Restore on a computer
-1. Copy this folder to `~/.claude/skills/video-editor-skill-horror` (`README.md` and `.gitignore` are not needed there).
-2. Needs Windows, an NVIDIA card with 8 GB, Python 3.12, and FFmpeg in `C:\Tools\ffmpeg\bin`.
-3. Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1`. It downloads the models, music, fonts and sound effects (about 25 GB) and continues after an interruption.
+## Install
+1. **[Download the zip](https://github.com/mujahidbaba824-alt/video-editor-skill-horror/releases/latest/download/video-editor-skill-horror.zip)**
+2. Right click on it, **Extract All**.
+3. Double click **INSTALL.bat** in the extracted folder. If Windows shows a blue warning: *More info*, *Run anyway*.
+4. Close Claude and open it again. In the **Code** tab, attach a voiceover and write `horror video banao`.
 
-The downloads and finished videos are not stored here.
+The first video starts with a download of about 25 GB (drawing model, music, sounds, Python and FFmpeg if missing). It happens once and continues after an interruption.
+
+## Needs
+Windows 10 or 11, Claude desktop app with the Code tab, an **NVIDIA graphics card with 8 GB**, 40 GB of free space.
+
+## Credits
+Drawings: FLUX.2 klein 4B (Apache 2.0). Music: Kevin MacLeod, incompetech.com (CC BY 4.0; the credit is written into each Description.txt). Sound effects: CC0 recordings from FSD50K / Freesound.
